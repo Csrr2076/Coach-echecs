@@ -52,6 +52,7 @@ function describe(m,g,me){const opp=me==='w'?'b':'w',home=me==='w'?'1':'8',b=g.b
 /* Une seule phrase par coup */
 function react(cls,m,g,me){run=['bril','great','best','exc'].includes(cls)?run+1:['good','book','forced'].includes(cls)?run:0;
  if(run===5||run===10)return run===5?say('r5',"cinq beaux coups de suite !|tu es lancé, cinq de suite."):say('r10',"dix de suite. Je transpire.|dix beaux coups ! Qui es-tu ?");
+ const F=!fin&&FOES[foeId];if(F?.good&&cls!=='forced'&&Math.random()<.75){const k=['bril','great'].includes(cls)?'top':cls==='inacc'?'bad':['mist','miss','blun'].includes(cls)?'awful':'good';return say(k+'_'+foeId,F[k])}
  if(ALL[cls])return say(cls,ALL[cls]);const t=L().tone;
  if(['best','exc','good'].includes(cls)&&Math.random()<.6){const d=describe(m,g,me);if(d)return d}return say(cls+t,SAY[t][cls]||SAY[t].good)}
 

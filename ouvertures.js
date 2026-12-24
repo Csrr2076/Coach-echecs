@@ -1,0 +1,21 @@
+/* Répertoire d'ouvertures. c : ta couleur. l : lignes [nom, coups, une note par coup à toi]. */
+const BOOK=[
+ {id:'ita',n:'Partie italienne',c:'w',d:'Simple et naturelle contre 1...e5',l:[
+  ['Ligne principale','e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1',["Le centre d'abord, et deux pièces libérées.","Tu développes en attaquant le pion e5.","Le fou vise f7, la case la plus fragile des noirs.","Tu prépares d4 pour plus tard.","Solide : e4 est protégé, rien ne presse.","Roi à l'abri.","La tour soutient e4 et le futur plan au centre."]],
+  ['Les deux cavaliers','e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6 c3',["Le centre.","Tu attaques e5.","Le fou prend sa belle diagonale.","Le cavalier attaque e4 : d3 le protège calmement.","Roque avant tout.","Tu renforces e4.","c3 prépare d4 et donne une case de repli au fou."]]]},
+ {id:'lon',n:'Système de Londres',c:'w',d:'Toujours le même plan, contre presque tout',l:[
+  ['Contre ...d5','d4 d5 Bf4 Nf6 e3 e6 Nf3 Bd6 Bg3 O-O Bd3 c5 c3',["Le centre, côté dame.","Le fou sort avant de fermer la porte avec e3.","Une base solide.","Le cavalier surveille e5.","Tu gardes ton bon fou : s'il prend, ta tour gagne la colonne h.","Le fou vise le roi noir en h7.","La pyramide c3-d4-e3 est complète."]],
+  ['Contre ...g6','d4 Nf6 Bf4 g6 e3 Bg7 Nf3 O-O Be2 d6 h3 Nbd7 O-O',["Le centre.","Le même coup, quoi qu'ils jouent.","La base.","Développement.","Contre g6, le fou est plus modeste en e2.","h3 offre une cachette au fou en h2.","Roi à l'abri, position sans souci."]]]},
+ {id:'ala',n:'Alapine contre la sicilienne',c:'w',d:'Évite des tonnes de théorie contre 1...c5',l:[
+  ['Avec ...d5','e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6 Bd3 Nc6 O-O',["Le centre.","Tu veux jouer d4 et reprendre avec un pion.","On échange : la dame noire sort tôt.","Le grand centre.","Développement naturel.","Le fou regarde vers le roi.","Roque, et tes pièces respirent."]],
+  ['Avec ...Cf6','e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6 Bc4',["Le centre.","L'idée de l'Alapine.","Tu chasses le cavalier en gagnant de l'espace.","Un grand centre.","Pas pressé de reprendre : tu développes.","Maintenant tu reprends, centre idéal.","Le fou attaque le cavalier d5."]]]},
+ {id:'caro',n:'Caro-Kann',c:'b',d:'Très solide contre 1.e4',l:[
+  ['Classique','e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7',["Tu prépares d5 sans enfermer ton fou.","Tu contestes le centre.","Tu échanges pour libérer ton jeu.","Le fou sort en attaquant le cavalier.","Il recule sur une bonne case.","h6 lui garde une cachette : h5 le menaçait.","Le cavalier empêche Ce5."]],
+  ["L'avance",'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 O-O Nc6 c3 cxd4 cxd4 Nge7',["L'idée de la Caro-Kann.","Tu frappes au centre.","Le fou sort avant e6 : c'est tout l'intérêt.","Maintenant tu fermes derrière lui.","Tu attaques la base du centre blanc.","Pression sur d4.","Tu ouvres la colonne c.","Le cavalier ira en g6 ou c8."]],
+  ["L'échange",'e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4',["Toujours c6.","Le centre.","Tu reprends vers le centre.","Développement, pression sur d4.","Une pièce de plus au jeu.","Le fou sort activement avant e6."]]]},
+ {id:'e5',n:"Répondre e5 à 1.e4",c:'b',d:'Classique, idéal pour apprendre à jouer ouvert',l:[
+  ["Contre l'italienne",'e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6',["Ta part du centre.","Tu défends e5 en développant.","Tu attaques e4.","Le fou prépare le roque.","Roi à l'abri.","e5 est solide, ton fou c8 respire."]],
+  ["Contre l'espagnole",'e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6',["Ta part du centre.","Tu défends e5.","Tu demandes au fou ce qu'il veut.","Tu attaques e4.","Tu prépares le roque.","e5 était menacé : tu chasses le fou.","Structure solide, prêt à roquer."]]]},
+ {id:'dg',n:'Gambit dame refusé',c:'b',d:'Du béton contre 1.d4',l:[
+  ['Ligne principale','d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6',["Le centre.","Tu tiens d5 au lieu de prendre.","Développement, d5 est défendu.","Tu brises le clouage.","Roi à l'abri.","Tu demandes au fou de choisir.","Ton fou c8 sortira par b7."]],
+  ['Contre le Londres','d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Bd6 Bg3 O-O',["Le centre.","Développement.","Tu attaques d4 tout de suite.","Encore de la pression sur d4.","Position saine.","Tu proposes d'échanger leur meilleur fou.","Roi à l'abri."]]]}];
