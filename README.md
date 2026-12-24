@@ -2,7 +2,7 @@
 
 Application web d'entraînement aux échecs avec Octave, un coach qui réagit à chaque coup : parties, problèmes, finales et suivi des progrès. Elle fonctionne hors ligne une fois installée.
 
-**Installer sur iPhone :** ouvrir https://csrr2076.github.io/coach-echecs/ dans Safari, puis Partager > Sur l'écran d'accueil.
+**Installer sur iPhone :** ouvrir https://csrr2076.github.io/Coach-echecs/ dans Safari, puis Partager > Sur l'écran d'accueil.
 
 À chaque mise à jour, changer `V` dans `sw.js` pour que les téléphones prennent la nouvelle version.
 
