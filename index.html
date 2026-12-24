@@ -21,7 +21,7 @@ html{height:100%}
 body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:500 17px/1.4 "Baloo 2",ui-rounded,system-ui,sans-serif;overflow-x:clip}
 button,select{font:inherit;color:inherit;border:0;border-radius:14px;min-height:46px;cursor:pointer;touch-action:manipulation}
 button{background:var(--up);padding:6px 14px;font-weight:600}
-button:active{transform:translateY(1px)}
+button{box-shadow:0 3px 0 #0004}button:active{transform:translateY(3px);box-shadow:none}nav button,#moves button,.s{box-shadow:none}
 button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .main{background:var(--sun);color:#3a0c1c;font-weight:800;font-size:22px;min-height:56px;width:100%;box-shadow:0 4px 0 #c98a1c}
@@ -43,7 +43,7 @@ p{margin:0}small{font-size:13px;color:var(--soft)}small a{color:inherit}
 .say::before{content:"";position:absolute;left:-11px;bottom:22px;border:9px solid transparent;border-right-color:var(--ink);border-left:0;border-right-width:13px}
 #talk{overflow-y:auto;font-size:15.5px;line-height:1.26;width:100%}
 #talk b{display:inline-block;border-radius:8px;padding:0 8px;margin-right:6px;color:#fff;font-weight:700}
-#talk p+p{margin-top:4px;color:#7a4152}
+#talk p+p{margin-top:3px}#talk .head{display:flex;align-items:center;gap:7px;font-weight:800;font-size:17px;line-height:1.15}#talk .head .ico{width:24px;height:24px;flex:none}.say.popin{animation:popin .26s cubic-bezier(.2,1.5,.4,1)}@keyframes popin{from{transform:scale(.93);opacity:.5}}
 #bar{height:8px;background:#22060f;display:flex}#bar i{background:var(--ink);transition:width .5s;width:50%}
 </style>
 <div id="app">
@@ -56,26 +56,30 @@ p{margin:0}small{font-size:13px;color:var(--soft)}small a{color:inherit}
 #board .s{border-radius:0;min-height:0;padding:0;background:var(--sand);position:relative;transform:none}
 #board .s.d{background:var(--brick)}
 #board .s:focus-visible{outline-offset:-4px;outline-color:#4b1328}
-.s.last{box-shadow:inset 0 0 0 99px #ffc14580}.s.sel{box-shadow:inset 0 0 0 99px #ffc145cc}
+.s.last{box-shadow:inset 0 0 0 99px var(--t,#ffc14588)}.s.over{box-shadow:inset 0 0 0 4px #fff3e6}.s.sel{box-shadow:inset 0 0 0 99px #ffc145cc}
 .s.chk{box-shadow:inset 0 0 0 99px #e0223f;animation:alarm .7s 4}@keyframes alarm{50%{box-shadow:inset 0 0 0 99px #ff8a6b}}
-.s.can{box-shadow:inset 0 0 0 4px #ffc145}.s.x::before{content:"";position:absolute;inset:22%;background:linear-gradient(45deg,transparent 41%,#e0223f 41% 59%,transparent 59%),linear-gradient(-45deg,transparent 41%,#e0223f 41% 59%,transparent 59%);z-index:3}
+.s.x::before{content:"";position:absolute;inset:22%;background:linear-gradient(45deg,transparent 41%,#e0223f 41% 59%,transparent 59%),linear-gradient(-45deg,transparent 41%,#e0223f 41% 59%,transparent 59%);z-index:3}
 #flash{position:absolute;z-index:7;left:50%;top:50%;translate:-50% -50%;width:max-content;max-width:92%;padding:10px 20px;border-radius:18px;background:var(--deep);color:var(--ink);font-weight:800;font-size:26px;line-height:1.15;text-align:center;pointer-events:none;box-shadow:0 6px 0 #0005;animation:pop .22s}
 #flash.bad{background:#e0223f;color:#fff}#flash.mine{background:var(--sun);color:#3a0c1c}#flash.warn{font-size:18px;font-weight:700}
 #over{position:absolute;inset:0;z-index:8;background:#22060fb8;display:grid;place-items:center;padding:16px;cursor:default}
 #over>div{background:var(--bg);border-radius:22px;padding:18px;width:min(330px,100%);display:grid;gap:12px;text-align:center;box-shadow:0 8px 0 #0006;animation:pop .25s;border-top:10px solid var(--soft)}
-#over.won>div{border-color:var(--sun)}#over.lost>div{border-color:#e0223f}#over strong{font-size:34px;font-weight:800;line-height:1.05}#over p{line-height:1.3}.s.hint{box-shadow:inset 0 0 0 5px #0f7f86}
+#over.won>div{border-color:var(--sun)}#over.lost>div{border-color:#e0223f}#over strong{font-size:32px;font-weight:800;line-height:1}#over p{line-height:1.25}#over>div{gap:9px;padding:14px 18px 16px}#over section{display:flex;justify-content:center;gap:26px}#over figure{margin:0;position:relative;width:78px}#over figure svg{width:78px;display:block}#over figure b{position:absolute;top:25px;left:0;right:0;font-size:19px;line-height:28px}#over figcaption{font-size:14px;line-height:1.2}.arc{animation:arc 1s ease-out}@keyframes arc{from{stroke-dasharray:0 300}}.chips{display:flex;justify-content:center;gap:10px}.chips span{display:flex;align-items:center;gap:4px;font-weight:700}.chips .ico{width:20px;height:20px}#over footer{display:flex;gap:8px}#over footer button{flex:1}
 .s.to::after{content:"";position:absolute;inset:35%;border-radius:50%;background:#36101dab}
 .s.to.cap::after{inset:5%;background:none;border:5px solid #36101dab}
 .s em{position:absolute;font:600 11px/1 "Baloo 2",sans-serif;color:#a4543b;pointer-events:none}.s.d em{color:var(--sand)}
 .s em.r{left:3px;top:3px}.s em.f{right:3px;bottom:2px}
-.pc{position:absolute;left:0;top:0;width:12.5%;height:12.5%;background-size:94%;background-position:center;background-repeat:no-repeat;transition:transform .2s;pointer-events:none;z-index:2}
-.pc.drag{transition:none;z-index:4}
+.pc{position:absolute;left:0;top:0;width:12.5%;height:12.5%;background-size:94%;background-position:center;background-repeat:no-repeat;transition:transform .19s cubic-bezier(.25,.9,.35,1),opacity .16s,scale .16s;pointer-events:none;z-index:2}.pc.gone{opacity:0;scale:.6;z-index:1}#board.deal .pc{animation:deal .38s cubic-bezier(.2,1.5,.4,1) backwards}@keyframes deal{from{scale:0;opacity:0}}
+.bit{position:absolute;border-radius:3px;z-index:6;pointer-events:none}.ringfx{position:absolute;width:12.5%;height:12.5%;border:5px solid;border-radius:50%;z-index:5;pointer-events:none}#conf{position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none}
+.ico{width:100%;height:100%;display:block}#strip{height:26px;display:flex;justify-content:space-between;padding:2px 12px;background:#8d5868}#strip:empty{display:none}#strip span{display:flex;align-items:center}#strip i{width:20px;height:22px;margin-left:-9px;background-size:contain;background-position:center;background-repeat:no-repeat}#strip i:first-child{margin-left:0}#strip b{font-size:14px;margin-left:5px}
+.pc.drag{transition:none;z-index:7}
 #arrows{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 #promo{position:absolute;inset:0;z-index:6;background:#360b1bcc;display:flex;align-items:center;justify-content:center;gap:8px}
 #promo button{width:20%;aspect-ratio:1;background-color:var(--sand);background-size:88%;background-position:center;background-repeat:no-repeat}
-#badge{position:absolute;z-index:5;width:26px;height:26px;margin:-9px 0 0 -17px;border-radius:50%;color:#fff;font:800 16px/26px "Baloo 2",sans-serif;text-align:center;box-shadow:0 2px 4px #0006;pointer-events:none;animation:pop .25s}@keyframes pop{from{transform:scale(0)}}
+#badge{position:absolute;z-index:5;width:28px;height:28px;margin:-11px 0 0 -18px;filter:drop-shadow(0 2px 2px #0007);pointer-events:none;animation:stamp .32s cubic-bezier(.2,1.6,.4,1)}@keyframes stamp{from{transform:scale(2.4);opacity:0}}
+@keyframes pop{from{transform:scale(0)}}
 </style>
 <div id="board" aria-label="Échiquier"></div>
+<div id="strip" aria-hidden="true"></div>
 </div>
 <style>
 .panel{padding:12px 14px 0;display:grid;gap:12px;align-content:start}
@@ -90,11 +94,11 @@ select{background:var(--deep);padding:8px 34px 8px 14px;font-weight:700;font-siz
 #moves{overflow-x:auto;white-space:nowrap;display:flex;gap:4px;padding:2px 0 6px}
 #moves button{min-height:44px;padding:2px 9px;background:var(--deep);flex:none;font-size:15px}
 #moves button[aria-current=true]{background:var(--ink);color:#4b1328}
-#moves i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:5px}
-.tally{display:grid;gap:6px}.tally div{display:grid;grid-template-columns:92px minmax(0,1fr) 28px;gap:10px;align-items:center}
+#moves .ico{display:inline-block;width:16px;height:16px;margin-left:5px;vertical-align:-3px}
+.tally{display:grid;gap:6px}.tally span{display:flex;align-items:center;gap:8px}.tally .ico{width:22px;height:22px;flex:none}.tally div{display:grid;grid-template-columns:176px minmax(0,1fr) 28px;gap:10px;align-items:center}
 .tally i{display:block;height:14px;border-radius:7px;min-width:3px}
 .score{display:flex;align-items:baseline;gap:10px}.score strong{font-size:48px;line-height:1;color:var(--sun)}
-.curve{display:block;width:100%;height:96px;background:#22060f;border-radius:10px;cursor:pointer}
+.wide{flex:2!important}.duel{display:flex;gap:10px}.duel div{flex:1;background:var(--deep);border-radius:16px;padding:8px 14px}.duel strong{display:block;font-size:32px;line-height:1.1;color:var(--sun)}.curve{display:block;width:100%;height:96px;background:#22060f;border-radius:10px;cursor:pointer}
 </style>
 <div id="setup" class="panel">
 <div class="row"><select id="level" aria-label="Niveau du coach"></select><div class="col"><button id="cw" class="wk" aria-label="Jouer les blancs" aria-pressed="true"></button><button id="cr" aria-label="Couleur au hasard" aria-pressed="false">?</button><button id="cb" class="bk" aria-label="Jouer les noirs" aria-pressed="false"></button></div></div>
@@ -111,8 +115,9 @@ select{background:var(--deep);padding:8px 34px 8px 14px;font-weight:700;font-siz
 <div id="moves" aria-label="Coups joués"></div>
 </div>
 <div id="end" class="panel" hidden>
-<div class="row"><button id="prev" aria-label="Coup précédent">◀&#xFE0E;</button><button id="key">Moment clé</button><button id="next" aria-label="Coup suivant">▶&#xFE0E;</button></div>
-<div class="score"><strong id="acc"></strong><span>de précision<br><small id="accNote"></small></span></div>
+<button id="key" class="main"></button>
+<div class="row"><button id="prev" aria-label="Coup précédent">◀&#xFE0E;</button><button id="retry" class="wide">Réessayer</button><button id="showb" class="wide">Montrer</button><button id="next" aria-label="Coup suivant">▶&#xFE0E;</button></div>
+<div class="duel"><div><strong id="acc"></strong><small>Ta précision</small></div><div><strong id="acc2"></strong><small>Octave</small></div></div>
 <svg class="curve" id="curve" role="img" aria-label="Avantage au fil de la partie"></svg>
 <div class="tally" id="tally"></div>
 <button id="again" class="main">Rejouer</button>
@@ -120,7 +125,7 @@ select{background:var(--deep);padding:8px 34px 8px 14px;font-weight:700;font-siz
 </div>
 <style>
 .stat{display:flex;align-items:center;gap:14px;background:var(--deep);border-radius:16px;padding:8px 16px}
-.stat strong{font-size:34px;line-height:1.1;color:var(--sun)}.stat div{flex:1}.stat .r{text-align:right}
+.stat strong{font-size:34px;line-height:1.1;color:var(--sun)}.stat div{flex:1}.stat .r{text-align:right}#rd{font-size:20px;display:inline-block}#rd.up{color:#8fd07a}#rd.dn{color:#ff9d8a}#rd.fly{animation:fly .5s cubic-bezier(.2,1.5,.4,1)}@keyframes fly{from{transform:translateY(18px);opacity:0}}
 .pick{display:grid;gap:8px}.pick button{display:flex;align-items:center;gap:12px;text-align:left;min-height:62px;padding:8px 14px;line-height:1.2}
 .pick span{flex:1}.pick small{display:block;font-weight:500}.pick svg{width:30px;height:30px;flex:none}.pick em{font-style:normal;font-weight:800;color:var(--sun)}
 </style>
@@ -133,8 +138,8 @@ select{background:var(--deep);padding:8px 34px 8px 14px;font-weight:700;font-siz
 <button id="drill"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="#c01838"/><path d="M10 10l10 10M20 10L10 20" stroke="#fff3e6" stroke-width="3.5" stroke-linecap="round"/></svg><span>Mes erreurs<small>Les positions que tu as ratées en partie</small></span><em id="drilln"></em></button>
 </div></div>
 <div id="solve" class="panel" hidden>
-<div class="stat" id="rushbar" hidden><div><strong id="rt">3:00</strong></div><div class="r"><strong id="rs">0</strong><br><small id="rl"></small></div></div>
-<div class="row tools"><button id="exHint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.5 15a6.5 6.5 0 117 0v1h-7Z"/></svg>Indice</button><button id="exShow"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg>Solution</button><button id="exStop"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Arrêter</button></div>
+<div class="stat" id="rushbar" hidden><div><strong id="rt">3:00</strong> <b id="rd"></b></div><div class="r"><strong id="rs">0</strong><br><small id="rl"></small></div></div>
+<div class="row tools" id="extools"><button id="exHint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.5 15a6.5 6.5 0 117 0v1h-7Z"/></svg>Indice</button><button id="exShow"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg>Solution</button><button id="exStop"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Arrêter</button></div>
 <button id="exNext" class="main">Suivant</button>
 <p id="exInfo"><small></small></p>
 </div>
@@ -146,7 +151,7 @@ select{background:var(--deep);padding:8px 34px 8px 14px;font-weight:700;font-siz
 .big{display:flex;gap:10px}.big div{flex:1;background:var(--deep);border-radius:16px;padding:10px 12px;line-height:1.2}.big strong{display:block;font-size:30px;color:var(--sun);line-height:1.15}
 #rgraph{display:block;width:100%;height:130px}
 .games{display:grid;gap:2px}.games div{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:10px;padding:7px 0;border-bottom:1px solid #ffffff22}
-#set textarea{display:block;width:100%;margin:10px 0;background:var(--deep);color:inherit;border:0;border-radius:14px;padding:12px;font:inherit;font-size:16px}#set label{display:flex;align-items:center;gap:12px;min-height:46px}#set input{width:24px;height:24px;accent-color:var(--sun);flex:none}
+#boards{display:flex;gap:8px}#boards button{flex:1;padding:6px 2px;font-size:13px;display:grid;justify-items:center;gap:4px}#boards i{width:34px;height:34px;border-radius:8px}#boards [aria-pressed=true]{outline:3px solid var(--sun)}#set textarea{display:block;width:100%;margin:10px 0;background:var(--deep);color:inherit;border:0;border-radius:14px;padding:12px;font:inherit;font-size:16px}#set label{display:flex;align-items:center;gap:12px;min-height:46px}#set input{width:24px;height:24px;accent-color:var(--sun);flex:none}
 </style>
 <div id="progress" class="prog" hidden>
 <section class="day"><h1>Séance du jour</h1><p id="advice"></p><div id="d1"></div><div id="d2"></div><div id="d3"></div></section>
@@ -157,8 +162,10 @@ select{background:var(--deep);padding:8px 34px 8px 14px;font-weight:700;font-siz
 <section id="set"><h2>Réglages</h2>
 <label><input type="checkbox" id="oSound">Sons</label>
 <label><input type="checkbox" id="oVoice">Octave parle à voix haute</label>
-<label><input type="checkbox" id="oWarn">Il prévient quand une pièce est en danger</label>
+<label><input type="checkbox" id="oWarn">Me prévenir quand une pièce est visée</label>
 <label><input type="checkbox" id="oBar">Afficher la barre d'avantage</label>
+<label><input type="checkbox" id="oFx">Effets et confettis</label>
+<h2 style="margin:18px 0 10px">Échiquier</h2><div id="boards"></div>
 <h2 style="margin-top:22px">Transférer ma progression</h2><p style="margin:6px 0 10px"><small>Pour passer de la page à l'application, ou l'inverse.</small></p>
 <button id="exp">Copier ma progression</button><textarea id="imp" rows="2" aria-label="Progression à importer" placeholder="Colle ici, puis importe"></textarea><button id="impb">Importer</button> <small id="expn" role="status"></small></section>
 <small>Problèmes : <a href="https://database.lichess.org/">base Lichess</a>, CC0. Pièces : <a href="https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces">Colin M.L. Burnett</a>, CC BY-SA 3.0. Moteur : <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js</a>, GPLv3. Règles : chess.js.</small>
@@ -176,11 +183,12 @@ nav [aria-current=page]{color:var(--sun)}
 <button data-t="finals"><svg viewBox="0 0 26 26"><path d="M12 1h2v3h3v2h-3v3c6-3 10 0 9 4-1 3-3 5-4 7H7c-1-2-3-4-4-7-1-4 3-7 9-4V6H9V4h3ZM7 21h12v3H7Z"/></svg>Finales</button>
 <button data-t="progress"><svg viewBox="0 0 26 26"><path d="M3 15h5v9H3ZM10.500 9h5v15h-5ZM18 2h5v22h-5Z"/></svg>Progrès</button>
 </nav>
+<label id="hap" hidden><input type="checkbox" switch tabindex="-1"></label>
 </div>
 <script src="chess.js"></script>
 <script src="coeur.js"></script>
 <script src="paroles.js"></script>
 <script src="app.js"></script>
-<script>navigator.serviceWorker?.register("sw.js").catch(()=>{});navigator.storage?.persist?.().catch(()=>{})</script>
+<script>if(navigator.serviceWorker){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&mode!=="game"&&mode!=="solve")location.reload()});navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{})}navigator.storage?.persist?.().catch(()=>{})</script>
 </body>
 </html>
