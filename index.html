@@ -151,7 +151,7 @@ select{background:var(--deep);padding:8px 34px 8px 14px;font-weight:700;font-siz
 .big{display:flex;gap:10px}.big div{flex:1;background:var(--deep);border-radius:16px;padding:10px 12px;line-height:1.2}.big strong{display:block;font-size:30px;color:var(--sun);line-height:1.15}
 #rgraph{display:block;width:100%;height:130px}
 .games{display:grid;gap:2px}.games div{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:10px;padding:7px 0;border-bottom:1px solid #ffffff22}
-#boards{display:flex;gap:8px}#boards button{flex:1;padding:6px 2px;font-size:13px;display:grid;justify-items:center;gap:4px}#boards i{width:34px;height:34px;border-radius:8px}#boards [aria-pressed=true]{outline:3px solid var(--sun)}#set textarea{display:block;width:100%;margin:10px 0;background:var(--deep);color:inherit;border:0;border-radius:14px;padding:12px;font:inherit;font-size:16px}#set label{display:flex;align-items:center;gap:12px;min-height:46px}#set input{width:24px;height:24px;accent-color:var(--sun);flex:none}
+#sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px}#sets button{display:flex;flex-wrap:wrap;justify-content:center;padding:6px;font-size:14px;background:#a8685a}#sets i{width:42px;height:42px;background-size:contain;background-repeat:no-repeat}#sets span{width:100%;line-height:1.2}#sets [aria-pressed=true]{outline:3px solid var(--sun)}#boards{display:flex;gap:8px}#boards button{flex:1;padding:6px 2px;font-size:13px;display:grid;justify-items:center;gap:4px}#boards i{width:34px;height:34px;border-radius:8px}#boards [aria-pressed=true]{outline:3px solid var(--sun)}#set textarea{display:block;width:100%;margin:10px 0;background:var(--deep);color:inherit;border:0;border-radius:14px;padding:12px;font:inherit;font-size:16px}#set label{display:flex;align-items:center;gap:12px;min-height:46px}#set input{width:24px;height:24px;accent-color:var(--sun);flex:none}
 </style>
 <div id="progress" class="prog" hidden>
 <section class="day"><h1>Séance du jour</h1><p id="advice"></p><div id="d1"></div><div id="d2"></div><div id="d3"></div></section>
@@ -165,10 +165,10 @@ select{background:var(--deep);padding:8px 34px 8px 14px;font-weight:700;font-siz
 <label><input type="checkbox" id="oWarn">Me prévenir quand une pièce est visée</label>
 <label><input type="checkbox" id="oBar">Afficher la barre d'avantage</label>
 <label><input type="checkbox" id="oFx">Effets et confettis</label>
-<h2 style="margin:18px 0 10px">Échiquier</h2><div id="boards"></div>
+<h2 style="margin:18px 0 10px">Pièces</h2><div id="sets"></div><h2 style="margin:18px 0 10px">Échiquier</h2><div id="boards"></div>
 <h2 style="margin-top:22px">Transférer ma progression</h2><p style="margin:6px 0 10px"><small>Pour passer de la page à l'application, ou l'inverse.</small></p>
 <button id="exp">Copier ma progression</button><textarea id="imp" rows="2" aria-label="Progression à importer" placeholder="Colle ici, puis importe"></textarea><button id="impb">Importer</button> <small id="expn" role="status"></small></section>
-<small>Problèmes : <a href="https://database.lichess.org/">base Lichess</a>, CC0. Pièces : <a href="https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces">Colin M.L. Burnett</a>, CC BY-SA 3.0. Moteur : <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js</a>, GPLv3. Règles : chess.js.</small>
+<small>Problèmes : <a href="https://database.lichess.org/">base Lichess</a>, CC0. Pièces : <a href="https://github.com/lichess-org/lila/blob/master/COPYING.md">sadsnake1 (Moderne, Staunton) et avi (Épais)</a>, CC BY-NC-SA 4.0 ; RhosGFX (Dessin), CC0 ; Colin M.L. Burnett (Classique), CC BY-SA 3.0. Moteur : <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js</a>, GPLv3. Règles : chess.js.</small>
 </div>
 <style>
 nav{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--deep);display:flex;justify-content:center;padding:5px 8px calc(5px + env(safe-area-inset-bottom,0px))}
